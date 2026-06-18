@@ -1,67 +1,63 @@
 import Link from "next/link";
-import { navLinks } from "@/lib/data/navigation";
+import { footerNav } from "@/lib/data/navigation";
 import {
   SITE_NAME,
   COMPANY_NAME,
   COMPANY_ADDRESS,
+  ANTIQUE_LICENSE,
+  SUPPORT_EMAIL,
 } from "@/lib/constants";
 import { Container } from "@/components/ui/Container";
 
 export function Footer() {
   return (
-    <footer className="bg-sub-bg border-t border-border">
-      <Container className="py-12">
-        <div className="grid gap-8 md:grid-cols-3">
+    <footer className="border-t border-border bg-sub-bg">
+      <Container className="py-14">
+        <div className="grid gap-10 md:grid-cols-4">
           <div>
             <Link href="/" className="text-xl font-bold tracking-wider">
-              <span className="text-accent">LIFE</span>{" "}
-              <span className="text-text-primary">VISION</span>
+              <span className="text-accent">LIT</span>{" "}
+              <span className="text-text-primary">MARKET</span>
             </Link>
-            <p className="mt-3 text-sm text-text-secondary leading-relaxed">
-              デジタルサイネージで街に新しい動きを。
+            <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+              古物商許可をもつ運営だからできる、
               <br />
-              設置から運用・広告配信まで
-              <br />
-              ワンストップでサポートします。
+              個人も法人も使えるリユースマーケット。
+            </p>
+            <p className="mt-4 rounded-lg border border-border bg-card-bg px-3 py-2 text-xs text-text-secondary">
+              {ANTIQUE_LICENSE}
             </p>
           </div>
 
-          <div>
-            <h3 className="font-semibold text-text-primary mb-4">ページ</h3>
-            <ul className="space-y-2">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-text-secondary hover:text-accent transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-semibold text-text-primary mb-4">運営会社</h3>
-            <ul className="space-y-2 text-sm text-text-secondary">
-              <li>{COMPANY_NAME}</li>
-              <li>{COMPANY_ADDRESS}</li>
-              <li>
-                <a
-                  href="mailto:info@lifevision.jp"
-                  className="hover:text-accent transition-colors"
-                >
-                  info@lifevision.jp
-                </a>
-              </li>
-            </ul>
-          </div>
+          {footerNav.map((group) => (
+            <div key={group.heading}>
+              <h3 className="mb-4 font-semibold text-text-primary">{group.heading}</h3>
+              <ul className="space-y-2">
+                {group.links.map((link) => (
+                  <li key={link.href + link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-text-secondary transition-colors hover:text-accent"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div className="mt-12 pt-6 border-t border-border text-center text-sm text-text-secondary">
-          &copy; {new Date().getFullYear()} {SITE_NAME} / {COMPANY_NAME}. All
-          rights reserved.
+        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-sm text-text-secondary sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            {COMPANY_NAME}（{COMPANY_ADDRESS}） /{" "}
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-accent">
+              {SUPPORT_EMAIL}
+            </a>
+          </p>
+          <p>
+            &copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
+          </p>
         </div>
       </Container>
     </footer>

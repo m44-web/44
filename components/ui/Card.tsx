@@ -9,7 +9,7 @@ export function Card({ children, className = "", hover = true }: CardProps) {
     <div
       className={`rounded-xl bg-card-bg border border-border p-6 ${
         hover
-          ? "transition-all duration-300 hover:border-accent/30 hover:shadow-[0_0_20px_rgba(0,212,255,0.1)]"
+          ? "transition-all duration-300 hover:border-accent/30 hover:shadow-[0_0_20px_rgba(22,224,163,0.1)]"
           : ""
       } ${className}`}
     >

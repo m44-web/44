@@ -4,6 +4,7 @@ type BadgeProps = {
   onClick?: () => void;
 };
 
+/** クリックできるフィルターチップ */
 export function Badge({ label, active = false, onClick }: BadgeProps) {
   return (
     <button
@@ -11,7 +12,7 @@ export function Badge({ label, active = false, onClick }: BadgeProps) {
       onClick={onClick}
       className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all cursor-pointer ${
         active
-          ? "bg-accent text-primary shadow-[0_0_12px_rgba(0,212,255,0.3)]"
+          ? "bg-accent text-primary shadow-[0_0_12px_rgba(22,224,163,0.3)]"
           : "bg-sub-bg text-text-secondary border border-border hover:border-accent/30 hover:text-text-primary"
       }`}
     >

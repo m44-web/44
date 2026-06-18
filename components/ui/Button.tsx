@@ -3,7 +3,7 @@ import Link from "next/link";
 type ButtonProps = {
   children: React.ReactNode;
   href?: string;
-  variant?: "primary" | "outline" | "ghost";
+  variant?: "primary" | "gold" | "outline" | "ghost" | "subtle";
   size?: "sm" | "md" | "lg";
   className?: string;
   type?: "button" | "submit";
@@ -13,11 +13,14 @@ type ButtonProps = {
 
 const variants = {
   primary:
-    "bg-accent text-primary font-semibold hover:bg-accent-dark shadow-[0_0_20px_rgba(0,212,255,0.3)] hover:shadow-[0_0_30px_rgba(0,212,255,0.5)] transition-all",
+    "bg-accent text-primary font-semibold hover:bg-accent-dark shadow-[0_0_20px_rgba(22,224,163,0.3)] hover:shadow-[0_0_30px_rgba(22,224,163,0.5)] transition-all",
+  gold:
+    "bg-accent-2 text-primary font-semibold hover:bg-accent-2-dark shadow-[0_0_20px_rgba(245,181,68,0.3)] hover:shadow-[0_0_30px_rgba(245,181,68,0.5)] transition-all",
   outline:
     "border border-accent text-accent hover:bg-accent/10 transition-colors",
-  ghost:
-    "text-text-secondary hover:text-text-primary transition-colors",
+  ghost: "text-text-secondary hover:text-text-primary transition-colors",
+  subtle:
+    "bg-sub-bg border border-border text-text-primary hover:border-accent/40 hover:text-accent transition-colors",
 };
 
 const sizes = {
@@ -49,12 +52,7 @@ export function Button({
   }
 
   return (
-    <button
-      type={type}
-      className={classes}
-      disabled={disabled}
-      onClick={onClick}
-    >
+    <button type={type} className={classes} disabled={disabled} onClick={onClick}>
       {children}
     </button>
   );
