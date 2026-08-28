@@ -1,5 +1,20 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## 屋根・壁面積計測ツール（/roof-measure）
+
+Googleマップの航空写真上で屋根の輪郭をなぞって面積を自動計測するツールを搭載しています。壁モードでは、壁のラインの長さと高さの入力から外壁面積を概算できます。利用には Google Maps Platform の APIキーが必要です。
+
+1. [Google Cloud Console](https://console.cloud.google.com/) で **Maps JavaScript API** と **Geocoding API** を有効化し、APIキーを発行する
+2. プロジェクトルートに `.env.local` を作成し、以下を記載する
+
+   ```bash
+   NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=発行したAPIキー
+   ```
+
+3. 開発サーバーを起動（再起動）する
+
+APIキーには HTTPリファラ制限を設定することを推奨します。
+
 ## Getting Started
 
 First, run the development server:
